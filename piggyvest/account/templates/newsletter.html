@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fabulous Newsletter</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent:#7c5cff;
+      --muted:#9aa4ba;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #071024 100%);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      padding:32px; display:flex; align-items:center; justify-content:center; min-height:100vh;
+    }
+
+    .newsletter{
+      width:100%; max-width:760px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px; padding:28px; box-shadow: 0 10px 30px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03);
+      overflow:hidden; backdrop-filter: blur(6px);
+    }
+
+    header{display:flex; gap:18px; align-items:center}
+    .logo{
+      width:64px; height:64px; border-radius:12px; background:linear-gradient(135deg,var(--accent), #37c6ff); display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:20px; color:white; box-shadow: 0 6px 20px rgba(124,92,255,0.18);
+    }
+    h1{margin:0; font-size:20px; letter-spacing:-0.4px}
+    p.lead{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+    .hero{
+      margin-top:18px; display:grid; grid-template-columns:1fr 320px; gap:18px; align-items:start;
+    }
+
+    .content{padding:18px; background:var(--glass); border-radius:12px; border:1px solid rgba(255,255,255,0.02)}
+    .content h2{margin:0 0 8px}
+    .content p{margin:0 0 12px; color:var(--muted); line-height:1.5}
+
+    .feature-list{display:flex; gap:12px; flex-wrap:wrap}
+    .feature{flex:1 1 180px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.02)}
+    .feature h3{margin:0 0 6px; font-size:14px}
+    .feature p{margin:0; color:var(--muted); font-size:13px}
+
+    /* sidebar / subscribe card */
+    .subscribe{
+      padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(124,92,255,0.12), rgba(7,16,36,0.6)); border:1px solid rgba(124,92,255,0.12);
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .subscribe h3{margin:0}
+    .sub-form{display:flex; gap:8px}
+    .sub-input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit}
+    .sub-btn{padding:10px 14px; border-radius:10px; border:none; background:linear-gradient(90deg,var(--accent), #37c6ff); color:#071024; font-weight:700; cursor:pointer}
+    .sub-note{font-size:12px; color:var(--muted)}
+
+    .footer{margin-top:16px; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:13px}
+
+    /* small screen */
+    @media (max-width:720px){
+      .hero{grid-template-columns:1fr;}
+      .subscribe{order:-1}
+    }
+
+    /* small flourish */
+    .sparkle{position:absolute; pointer-events:none; filter:blur(12px); opacity:0.9}
+    .success{display:none; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.18); color:#8ef0c1; padding:10px; border-radius:8px; font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="newsletter" role="region" aria-label="Fabulous newsletter sample">
+    <header>
+      <div class="logo">FZ</div>
+      <div>
+        <h1>Fabulous — small delights, weekly</h1>
+        <p class="lead">A bright, playful newsletter about design, tiny wins, and curated inspiration.</p>
+      </div>
+    </header>
+
+    <div class="hero">
+      <main class="content" aria-live="polite">
+        <h2>This week’s sparkle ✨</h2>
+        <p>We chased good ideas around a cup of coffee and found three quick things that will make your day: a micro-interaction to steal, a book excerpt, and a one-line productivity trick.</p>
+
+        <div class="feature-list">
+          <article class="feature">
+            <h3>Micro-interaction to copy</h3>
+            <p>Button ripple + tiny confetti on success — instant delight. Try adding a subtle scale on hover and a 200ms bounce on click.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Two-page book excerpt</h3>
+            <p>"Small consistent actions win over grand plans." — read 2 pages each morning, you'll be surprised.</p>
+          </article>
+
+          <article class="feature">
+            <h3>One-line productivity</h3>
+            <p>Do the worst task first for 25 minutes. Then everything else looks easy.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+          <button id="readMore" style="padding:10px 14px;border-radius:10px;border:none;background:transparent;color:var(--accent);cursor:pointer">Read more</button>
+          <span style="color:var(--muted); font-size:13px">• 3 min read</span>
+        </div>
+
+        <div id="extra" style="margin-top:12px; display:none; color:var(--muted);">Thanks for clicking — here's an extra tip: schedule a 10‑minute 'bright ideas' timer every Friday.</div>
+      </main>
+
+      <aside class="subscribe" aria-label="Subscribe card">
+        <h3>Get Fabulous weekly</h3>
+        <p class="sub-note">Short, shiny, and practical — sent every Friday.</p>
+
+        <form id="subscribeForm" class="sub-form" novalidate>
+          <input id="email" class="sub-input" type="email" placeholder="you@example.com" required aria-label="Email address">
+          <button class="sub-btn" type="submit">Join</button>
+        </form>
+        <div id="msg" class="sub-note" role="alert"></div>
+        <div id="success" class="success">Welcome aboard — check your inbox! 🌟</div>
+
+        <div style="font-size:12px; color:var(--muted)">By subscribing you agree to occasional updates. We respect your inbox.</div>
+      </aside>
+    </div>
+
+    <div class="footer">
+      <div>Made with ✨ in your browser</div>
+      <div>Unsubscribe anytime • <span style="color:var(--muted)">No spam</span></div>
+    </div>
+  </div>
+
+  <svg class="sparkle" width="220" height="220" style="right:-40px; bottom:-40px; position:fixed; transform:rotate(12deg); opacity:0.6">
+    <defs>
+      <radialGradient id="g1"><stop offset="0%" stop-color="#7c5cff" stop-opacity="0.9"/><stop offset="100%" stop-color="#37c6ff" stop-opacity="0.0"/></radialGradient>
+    </defs>
+    <circle cx="110" cy="110" r="80" fill="url(#g1)" />
+  </svg>
+
+  <script>
+    // Small interactivity: reveal extra content and handle simple (mock) subscription
+    document.getElementById('readMore').addEventListener('click', function(){
+      const extra = document.getElementById('extra');
+      extra.style.display = extra.style.display === 'none' ? 'block' : 'none';
+    });
+
+    const form = document.getElementById('subscribeForm');
+    const email = document.getElementById('email');
+    const msg = document.getElementById('msg');
+    const success = document.getElementById('success');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.textContent = '';
+      success.style.display = 'none';
+      const val = email.value.trim();
+      if(!val){ msg.textContent = 'Please enter your email.'; return }
+      if(!/^\S+@\S+\.\S+$/.test(val)){ msg.textContent = 'That email doesn\'t look valid.'; return }
+
+      // simulate a save (no external requests)
+      msg.textContent = 'Subscribing...';
+      setTimeout(()=>{
+        msg.textContent = '';
+        success.style.display = 'block';
+        form.reset();
+        // tiny confetti using emoji burst
+        const burst = document.createElement('div');
+        burst.style.position='fixed'; burst.style.left='50%'; burst.style.top='40%'; burst.style.transform='translate(-50%,-50%)'; burst.style.pointerEvents='none';
+        burst.style.fontSize='22px';
+        burst.style.zIndex=9999;
+        burst.textContent='✨🎉✨';
+        document.body.appendChild(burst);
+        setTimeout(()=>burst.remove(),900);
+      },900);
+    });
+
+    // small accessibility: focus styles for keyboard users
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab') document.documentElement.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
